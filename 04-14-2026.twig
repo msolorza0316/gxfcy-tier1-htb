@@ -1,0 +1,44 @@
+{% set data = getPartialValue('dataSet') %}
+{% set slug = function('get_permalink') %}
+
+<div itemscope="" itemtype="http://schema.org/HowTo">
+{% if impexp_locale != "en_us"%}
+  <h3 itemprop="name" id="buy">How to buy {{ data.name }} in 4 steps</h3>
+{% elseif impexp_locale == "en_us"%}
+  <h3 itemprop="name" id="buy">How to buy {{ data.name }} directly in 4 steps</h3>
+{% endif %}
+  <div itemprop="description">
+    <p>To buy {{ data.symbol|upper }}, all you'll need is <b itemprop="tool" itemtype="https://schema.org/HowToTool">a smartphone or 
+      computer</b>, an <b itemprop="tool" itemtype="https://schema.org/HowToTool">internet connection</b>, <b itemprop="tool" itemtype="https://schema.org/HowToTool">photo 
+      identification</b> and <b itemprop="tool" itemtype="https://schema.org/HowToTool">a way to pay</b>.
+    </p>
+  </div>
+  <ol>
+    <li id="step1" itemscope="" itemtype="http://schema.org/HowToStep" itemprop="step">
+      <meta itemprop="image" content="https://cdn.finder.com.au/finder-us/wp-uploads/2022/08/how_to_buy_crypto_step1_compare.png" />
+      <link itemprop="url" href="{{ slug }}#step1" />
+      <strong itemprop="name">Compare crypto exchanges</strong>
+      <div itemprop="text">The easiest way to buy {{ data.name }} is from a cryptocurrency exchange. <a class="scroll" href="#compare">Comparing in the table</a>  helps you find a platform with the features you want, like low fees, ease of use or 24-hour customer support.</div>
+    </li>
+    <li id="step2" itemscope="" itemtype="http://schema.org/HowToStep" itemprop="step">
+      <meta itemprop="image" content="https://cdn.finder.com.au/finder-us/wp-uploads/2022/08/how_to_buy_crypto_step2_create_account.png" />
+      <link itemprop="url" href="{{ slug }}#step2" />
+      <strong itemprop="name">Create an account</strong>
+      <div itemprop="text">To create an account on an exchange, you will need to verify your email address and identity. Have some photo ID and your phone ready.</div>
+    </li>
+    <li id="step3" itemscope="" itemtype="http://schema.org/HowToStep" itemprop="step">
+      <meta itemprop="image" content="https://cdn.finder.com.au/finder-us/wp-uploads/2022/08/how_to_buy_crypto_step3_confirm_payment.png" />
+      <link itemprop="url" href="{{ slug }}#step3" />
+      <strong itemprop="name">Make a deposit</strong>
+      <div itemprop="text">Once verified, you can deposit {{ data.curCode }} using the payment method that best suits you – cryptocurrency, bank and card payments are widely accepted.</div>
+    </li>
+    <li id="step4" itemscope="" itemtype="http://schema.org/HowToStep" itemprop="step">
+      <meta itemprop="image" content="https://cdn.finder.com.au/finder-us/wp-uploads/2022/08/how_to_buy_crypto_step4_buy_crypto.png" />
+      <link itemprop="url" href="{{ slug }}#step4" />
+      <strong itemprop="name">Buy {{ data.name }}</strong>
+      <div itemprop="text">You can now exchange your funds for {{ data.name }}. On beginner-friendly exchanges, this is as simple as entering the {{ data.curCode }} or {{ data.symbol|upper }} amount you want to purchase and clicking "buy". If you like, you can then withdraw your {{ data.name }} to a <a href="https://www.finder.com{{ data.url }}cryptocurrency/wallets">personal wallet</a>.
+    </div>
+    </li>
+    <span itemprop="totalTime" content="PT15M"></span>
+  </ol>
+</div>
